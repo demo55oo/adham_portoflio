@@ -1,18 +1,7 @@
 import { Icons } from "@/components/icons";
-import {
-  Bot,
-  HomeIcon,
-  Mic,
-  NotebookIcon,
-  Plug,
-  Workflow,
-} from "lucide-react";
-import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
-import { Typescript } from "@/components/ui/svgs/typescript";
-import { Python } from "@/components/ui/svgs/python";
-import { Postgresql } from "@/components/ui/svgs/postgresql";
-import { ReactLight } from "@/components/ui/svgs/reactLight";
-import { Nodejs } from "@/components/ui/svgs/nodejs";
+import { HomeIcon, NotebookIcon } from "lucide-react";
+
+const UPWORK_URL = "https://www.upwork.com/freelancers/~017f599d472c338106";
 
 export const DATA = {
   name: "Adham Mansour",
@@ -21,21 +10,31 @@ export const DATA = {
   location: "Alexandria, Egypt",
   locationLink: "https://www.google.com/maps/place/Alexandria,+Egypt",
   description:
-    "Senior Software Engineer. I build AI agents, voice AI, and automations that do real work for businesses.",
+    "AI systems architect and CTO. I design and build AI agents, voice AI, MCP servers and self-hosted automation that do real work for businesses.",
   summary:
-    "I'm Adham Mansour, a Senior Software Engineer based in Alexandria, Egypt. I've been in tech for about 7 years, and for the last 2 years I've focused on building AI agents and automation for businesses.\n\nRight now I'm CTO at [Ayra](https://ayra.cx), a white-label AI voice and chat platform that agencies run for their own clients. I also build my own products. [Jowab](https://jowab.ai) gives businesses in the Middle East an AI assistant that answers customers on WhatsApp, phone calls and DMs in Arabic and English. [PlugMCP](https://plugmcp.ai) is a directory where people and AI agents can find, test and install MCP servers.\n\nBefore that I shipped client work on [Upwork](https://www.upwork.com/freelancers/~017f599d472c338106), where I'm Top Rated with 69 jobs and $20K+ earned. I work in Arabic and English. I'm also studying Artificial Intelligence at the Faculty of Computers and Data Science, Alexandria University.",
+    "I've been writing software for about 7 years. The first few were Android apps and web platforms for clients on Upwork. The last 2 years have been almost entirely AI agents: phone bots, WhatsApp assistants, Grok and OpenAI bots, and the plumbing that lets them actually do things.\n\nMost of my work now is architecture. I decide where the agent lives, which models and tools it gets, how it talks to the CRM, and what happens when something fails. A lot of that runs on self-hosted n8n I set up and customize for clients, and on OpenClaw installs that keep agents running on a Mac Mini or a VPS around the clock.\n\nRight now I'm CTO at [Ayra](https://ayra.cx), a white-label AI receptionist that agencies resell — including voice AI for healthcare clinics and software companies in Canada. On the side I run [Jowab](https://jowab.ai) for the Gulf and Egypt, and [PlugMCP](https://plugmcp.ai), a directory for MCP servers that OpenAI approved as a ChatGPT plugin. I'm also finishing an AI degree at Alexandria University.",
   avatarUrl: "/me.jpg",
   skills: [
-    { name: "AI Agents", icon: Bot },
-    { name: "Voice AI", icon: Mic },
-    { name: "MCP", icon: Plug },
-    { name: "Automation", icon: Workflow },
-    { name: "Next.js", icon: NextjsIconDark },
-    { name: "TypeScript", icon: Typescript },
-    { name: "React", icon: ReactLight },
-    { name: "Node.js", icon: Nodejs },
-    { name: "Python", icon: Python },
-    { name: "Postgres", icon: Postgresql },
+    { name: "Grok", logo: "grok" },
+    { name: "OpenAI", logo: "openai" },
+    { name: "Claude", logo: "claude" },
+    { name: "MCP", logo: "mcp" },
+    { name: "n8n", logo: "n8n" },
+    { name: "LangChain", logo: "langchain" },
+    { name: "ElevenLabs", logo: "elevenlabs" },
+    { name: "LiveKit", logo: "livekit" },
+    { name: "Vapi", logo: "" },
+    { name: "Retell AI", logo: "" },
+    { name: "HubSpot", logo: "hubspot" },
+    { name: "WhatsApp", logo: "whatsapp" },
+    { name: "Cursor", logo: "cursor" },
+    { name: "Next.js", logo: "nextdotjs" },
+    { name: "TypeScript", logo: "typescript" },
+    { name: "Python", logo: "python" },
+    { name: "Supabase", logo: "supabase" },
+    { name: "Postgres", logo: "postgresql" },
+    { name: "Docker", logo: "docker" },
+    { name: "Cloudflare", logo: "cloudflare" },
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
@@ -70,7 +69,7 @@ export const DATA = {
       },
       Upwork: {
         name: "Upwork",
-        url: "https://www.upwork.com/freelancers/~017f599d472c338106",
+        url: UPWORK_URL,
         icon: Icons.upwork,
         navbar: true,
       },
@@ -88,36 +87,40 @@ export const DATA = {
       },
     },
   },
-  stats: [
-    { label: "Top Rated", value: "Upwork" },
-    { label: "Jobs", value: "69" },
-    { label: "Earned", value: "$20K+" },
-    { label: "Client rating", value: "4.79" },
-  ],
+  upwork: {
+    url: UPWORK_URL,
+    title: "CTO & AI Consultant | AI Agents, Automation, Voice AI",
+    jobSuccess: "100%",
+    rating: "4.79",
+    ratings: 45,
+    jobs: 69,
+    earned: "$20K+",
+    since: "Nov 2021",
+  },
   testimonials: [
     {
       quote:
         "Adham is very hardworking and goes beove and beyond to make sure the project meets expectations. Very flexible and adaptable to any requirements as well. Highly recommend hiring him for any Web App projects!",
-      source: "Upwork client",
+      source: "Upwork client · Dealer Auction Platform",
     },
     {
       quote:
-        "Great experience working with this developer, he quickly fixed our Elementor form and API integration issue. Communication was smooth, and everything was delivered as expected.",
-      source: "Upwork client",
+        "Great experience working with this developer—he quickly fixed our Elementor form and API integration issue. Communication was smooth, and everything was delivered as expected.",
+      source: "Steven W. · Upwork",
     },
   ],
   work: [
     {
       company: "Ayra",
       href: "https://ayra.cx",
-      badges: ["CTO"],
+      badges: ["CTO", "Healthcare, Canada"],
       location: "Remote",
       title: "CTO, Lead Engineer",
       logoUrl: "/logos/ayra-logo.png",
       start: "Present",
       end: "",
       description:
-        "Lead the tech for a multi-tenant, white-label AI voice and chat agent SaaS. Agencies use it as their own AI receptionist: calls, SMS, email, web chat and DMs in one inbox, with CRM integrations like GoHighLevel, HubSpot and Google Calendar.",
+        "Architect the voice agents behind a white-label AI receptionist. Through Ayra I build AI voice agents for healthcare clinics and software companies in Canada, plus SMS, email and DMs in one inbox, with GoHighLevel, HubSpot and Google Calendar.",
     },
     {
       company: "Jowab",
@@ -145,15 +148,15 @@ export const DATA = {
     },
     {
       company: "Upwork",
-      href: "https://www.upwork.com/freelancers/~017f599d472c338106",
+      href: UPWORK_URL,
       badges: ["Top Rated"],
       location: "Remote",
       title: "Freelance Software Engineer",
-      logoUrl: "/logos/github-demo55oo-avatar.png",
+      logoUrl: "/logos/upwork.svg",
       start: "Nov 2021",
       end: "Present",
       description:
-        "69 jobs, $20K+ earned, Top Rated. Early work was Android and web apps. Recent work is AI agents, voice AI, automations and CRM integrations for clients worldwide.",
+        "Started with Android and web apps. These days it's Arabic voice ordering bots, call summaries into CRMs, and GoHighLevel + Vapi setups for clients worldwide.",
     },
     {
       company: "Nudgly",
@@ -173,56 +176,39 @@ export const DATA = {
       school: "Faculty of Computers and Data Science, Alexandria University",
       href: "https://alexu.edu.eg",
       degree: "Artificial Intelligence · GPA 3.4",
-      logoUrl: "",
+      logoUrl: "/logos/alexandria-university.png",
       start: "Present",
       end: "2026/2027",
     },
   ],
   projects: [
     {
-      title: "Jowab",
-      href: "https://jowab.ai",
-      dates: "2026 — Present",
-      active: true,
-      description:
-        "An AI assistant that answers a business's customers on WhatsApp, phone calls, web chat and DMs, in Arabic and English, day and night. It updates orders, pulls invoices and books appointments.",
-      technologies: [
-        "AI Voice Agents",
-        "WhatsApp",
-        "Arabic + English",
-        "Salla / Zoho / Foodics",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://jowab.ai",
-          icon: <Icons.globe className="size-3" />,
-        },
-      ],
-      image: "/projects/jowab-home.png",
-      video: "",
-    },
-    {
       title: "PlugMCP",
       href: "https://plugmcp.ai",
       dates: "Present",
       active: true,
       description:
-        "A directory where people and AI agents find, test and install MCP servers. Teams can also build and host their own. OpenAI approved the Plug ChatGPT plugin in December 2026.",
+        "Search 114,000+ MCP servers and agent skills, install them into Cursor, Claude or VS Code in one click, or host your own. OpenAI approved the Plug plugin in December 2026.",
       technologies: ["Next.js", "MCP", "TypeScript", "Open Source"],
       links: [
-        {
-          type: "Website",
-          href: "https://plugmcp.ai",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "GitHub",
-          href: "https://github.com/plugmcp-ai",
-          icon: <Icons.github className="size-3" />,
-        },
+        { type: "Website", href: "https://plugmcp.ai", icon: <Icons.globe className="size-3" /> },
+        { type: "GitHub", href: "https://github.com/plugmcp-ai", icon: <Icons.github className="size-3" /> },
       ],
       image: "/projects/plugmcp-home.png",
+      video: "",
+    },
+    {
+      title: "Jowab",
+      href: "https://jowab.ai",
+      dates: "2026 — Present",
+      active: true,
+      description:
+        "An AI assistant that answers a business's customers on WhatsApp, phone calls, web chat and DMs, in Arabic and English. Clients go live in about 7 days.",
+      technologies: ["AI Voice Agents", "WhatsApp", "Arabic + English", "Salla / Zoho / Foodics"],
+      links: [
+        { type: "Website", href: "https://jowab.ai", icon: <Icons.globe className="size-3" /> },
+      ],
+      image: "/projects/jowab-home.png",
       video: "",
     },
     {
@@ -231,21 +217,30 @@ export const DATA = {
       dates: "Present",
       active: true,
       description:
-        "White-label AI receptionist for local businesses. Answers calls day or night, qualifies leads, books appointments, and keeps texts, emails and DMs in one inbox. Built for agencies.",
-      technologies: [
-        "Voice AI",
-        "White-label SaaS",
-        "GoHighLevel",
-        "CRM Integrations",
+        "White-label AI receptionist for local businesses, including healthcare voice AI in Canada. Answers calls, qualifies leads, books appointments.",
+      technologies: ["Voice AI", "Healthcare, Canada", "White-label SaaS", "GoHighLevel"],
+      links: [
+        { type: "Website", href: "https://ayra.cx", icon: <Icons.globe className="size-3" /> },
       ],
+      image: "/projects/ayra-home.png",
+      video: "",
+    },
+    {
+      title: "Mahartufl",
+      href: "https://play.google.com/store/apps/details?id=com.maharattufl.maharatufl",
+      dates: "100K+ downloads",
+      active: true,
+      description:
+        "An Arabic app that helps parents and speech therapists improve children's speech. 100K+ downloads on Google Play.",
+      technologies: ["Flutter", "Django", "OpenCV", "OpenAI"],
       links: [
         {
-          type: "Website",
-          href: "https://ayra.cx",
+          type: "Play Store",
+          href: "https://play.google.com/store/apps/details?id=com.maharattufl.maharatufl",
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image: "/projects/ayra-home.png",
+      image: "",
       video: "",
     },
     {
@@ -254,16 +249,37 @@ export const DATA = {
       dates: "Present",
       active: true,
       description:
-        "AI receptionist for home service businesses. Picks up on the first ring in the company name, qualifies the job and books it on the calendar, 24/7.",
+        "AI receptionist for home service businesses. Picks up on the first ring, qualifies the job and books it on the calendar, 24/7.",
       technologies: ["Voice AI", "Vapi", "GoHighLevel", "Jobber"],
       links: [
-        {
-          type: "Website",
-          href: "https://getleadspeed.ai",
-          icon: <Icons.globe className="size-3" />,
-        },
+        { type: "Website", href: "https://getleadspeed.ai", icon: <Icons.globe className="size-3" /> },
       ],
       image: "/projects/leadspeed-home.png",
+      video: "",
+    },
+    {
+      title: "Arabic voice ordering bot",
+      href: "",
+      dates: "Upwork · Active",
+      active: true,
+      description:
+        "An AI phone bot that takes restaurant orders over the phone in Arabic.",
+      technologies: ["Voice AI", "Arabic", "Phone calls"],
+      links: [],
+      image: "",
+      video: "",
+    },
+    {
+      title: "Serpple",
+      href: "https://serpple.com/",
+      dates: "Upwork",
+      active: true,
+      description: "An SEO rank tracker, running on AWS Lambda and GCP.",
+      technologies: ["Django", "React", "AWS Lambda", "Selenium"],
+      links: [
+        { type: "Website", href: "https://serpple.com/", icon: <Icons.globe className="size-3" /> },
+      ],
+      image: "/projects/serpple.jpg",
       video: "",
     },
     {
@@ -275,31 +291,9 @@ export const DATA = {
         "Personal AI assistant for email, calendar and meetings. Drafts mail, moves meetings, sends briefings, and asks before it acts.",
       technologies: ["AI Agents", "Gmail", "Calendar", "SaaS"],
       links: [
-        {
-          type: "Website",
-          href: "https://www.nudgly.io/",
-          icon: <Icons.globe className="size-3" />,
-        },
+        { type: "Website", href: "https://www.nudgly.io/", icon: <Icons.globe className="size-3" /> },
       ],
       image: "/projects/nudgly-home.png",
-      video: "",
-    },
-    {
-      title: "Open-source MCP",
-      href: "https://github.com/plugmcp-ai",
-      dates: "Present",
-      active: true,
-      description:
-        "plugmcp-mcp, plugmcp-framework, mindmap-mcp, and awesome-mcp-servers. Tools to search, build and ship MCP servers for Cursor, Claude and VS Code.",
-      technologies: ["TypeScript", "MCP", "Open Source"],
-      links: [
-        {
-          type: "GitHub",
-          href: "https://github.com/plugmcp-ai",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "",
       video: "",
     },
   ],

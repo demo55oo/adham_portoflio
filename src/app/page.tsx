@@ -41,19 +41,6 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="proof" aria-label="Upwork track record">
-        <BlurFade delay={BLUR_FADE_DELAY * 2}>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {DATA.stats.map((stat) => (
-              <div key={stat.label} className="border rounded-xl px-3 py-3 text-center">
-                <div className="text-lg font-semibold tracking-tight">{stat.value}</div>
-                <div className="text-xs text-muted-foreground">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </BlurFade>
-      </section>
-
       <section id="about">
         <div className="flex min-h-0 flex-col gap-y-4">
           <BlurFade delay={BLUR_FADE_DELAY * 3}>
@@ -100,10 +87,10 @@ export default function Page() {
                       <img
                         src={education.logoUrl}
                         alt={education.school}
-                        className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
+                        className="size-10 md:size-12 p-1.5 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain bg-white flex-none"
                       />
                     ) : (
-                      <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
+                      <div className="size-10 md:size-12 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
                     )}
                     <div className="flex-1 min-w-0 flex flex-col gap-0.5">
                       <div className="font-semibold leading-none flex items-center gap-2">
@@ -138,9 +125,17 @@ export default function Page() {
           <div className="flex flex-wrap gap-2">
             {DATA.skills.map((skill, id) => (
               <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
-                  {skill.icon && (
-                    <skill.icon className="size-4 rounded overflow-hidden object-contain" />
+                <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-9 w-fit px-3 flex items-center gap-2">
+                  {skill.logo ? (
+                    <img
+                      src={`/logos/tools/${skill.logo}.svg`}
+                      alt=""
+                      className="size-4 object-contain"
+                    />
+                  ) : (
+                    <span className="size-4 rounded bg-muted text-[10px] font-medium flex items-center justify-center text-muted-foreground">
+                      {skill.name[0]}
+                    </span>
                   )}
                   <span className="text-foreground text-sm font-medium">
                     {skill.name}
@@ -158,17 +153,58 @@ export default function Page() {
         </BlurFade>
       </section>
 
-      <section id="testimonials">
-        <div className="flex min-h-0 flex-col gap-y-4">
+      <section id="upwork">
+        <div className="flex min-h-0 flex-col gap-y-5">
           <BlurFade delay={BLUR_FADE_DELAY * 13}>
-            <h2 className="text-xl font-bold">What clients say</h2>
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <h2 className="text-xl font-bold">Upwork</h2>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Top Rated · {DATA.upwork.title}
+                </p>
+              </div>
+              <Link
+                href={DATA.upwork.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium inline-flex items-center gap-1 shrink-0"
+              >
+                View profile
+                <ArrowUpRight className="size-3.5" />
+              </Link>
+            </div>
           </BlurFade>
-          <div className="grid gap-4">
+          <BlurFade delay={BLUR_FADE_DELAY * 13.5}>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="border rounded-xl px-3 py-3 text-center">
+                <div className="text-lg font-semibold tracking-tight">{DATA.upwork.jobSuccess}</div>
+                <div className="text-xs text-muted-foreground">Job Success</div>
+              </div>
+              <div className="border rounded-xl px-3 py-3 text-center">
+                <div className="text-lg font-semibold tracking-tight">{DATA.upwork.rating}</div>
+                <div className="text-xs text-muted-foreground">{DATA.upwork.ratings} ratings</div>
+              </div>
+              <div className="border rounded-xl px-3 py-3 text-center">
+                <div className="text-lg font-semibold tracking-tight">{DATA.upwork.jobs}</div>
+                <div className="text-xs text-muted-foreground">Total jobs</div>
+              </div>
+              <div className="border rounded-xl px-3 py-3 text-center">
+                <div className="text-lg font-semibold tracking-tight">{DATA.upwork.earned}</div>
+                <div className="text-xs text-muted-foreground">Earned</div>
+              </div>
+            </div>
+            <p className="text-xs text-muted-foreground mt-2">
+              On Upwork since {DATA.upwork.since}
+            </p>
+          </BlurFade>
+          <div className="grid gap-4 mt-2">
             {DATA.testimonials.map((item, index) => (
               <BlurFade key={index} delay={BLUR_FADE_DELAY * 14 + index * 0.05}>
-                <blockquote className="border-l-2 border-border pl-4 text-muted-foreground">
-                  <p className="text-sm leading-relaxed">&ldquo;{item.quote}&rdquo;</p>
-                  <footer className="mt-2 text-xs">{item.source}</footer>
+                <blockquote className="border rounded-xl p-4 bg-card">
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    &ldquo;{item.quote}&rdquo;
+                  </p>
+                  <footer className="mt-3 text-xs font-medium">{item.source}</footer>
                 </blockquote>
               </BlurFade>
             ))}
