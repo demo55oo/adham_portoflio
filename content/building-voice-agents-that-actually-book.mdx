@@ -1,0 +1,33 @@
+---
+title: "Building voice agents that actually book the appointment"
+publishedAt: "2026-12-10"
+updatedAt: "2026-12-10"
+author: "Adham Mansour"
+summary: "A voice agent that sounds smart but never writes to the calendar is just an expensive answering machine. Here is what I focus on when shipping ones that do the job."
+---
+
+# Building voice agents that actually book the appointment
+
+I have built a lot of voice agents over the last couple of years. The demo is easy. The hard part is the last mile: the call ends, and something real happened in the CRM or the calendar.
+
+## Pretty speech is not the product
+
+Clients get excited when the agent sounds natural. That lasts about one week. Then they ask why half the bookings never showed up in Jobber or Google Calendar.
+
+So I treat the voice model as the front door. The product is the tools behind it: availability checks, create appointment, update lead status, send the confirmation SMS. If those tools are flaky, the agent is flaky.
+
+## Arabic is not a toggle
+
+On Jowab and on restaurant ordering bots, Arabic is not "translate the English prompt." Dialects matter. Khaleeji callers do not talk like Egyptian callers. If you ignore that, people hang up or switch to English mid-call and the agent loses the thread.
+
+I test with real recordings when I can, not just typed scripts.
+
+## Timeouts save you
+
+Voice stacks hate silence and long tool calls. I keep tool results short, set hard timeouts, and have a fallback line ready: "Give me one second while I check that." Without that, the call feels broken even when the backend is fine.
+
+## What I ship now
+
+Most of my current work sits in that stack: Vapi or Retell on the call side, CRM and calendar on the other, and a thin agent layer that knows when to talk and when to act. Same pattern whether it is Ayra for agencies, LeadSpeed for home services, or a custom Arabic ordering line for a restaurant.
+
+If you are stuck on a voice agent that demos well and fails in production, that gap is usually tools and edge cases, not the TTS voice you picked.
