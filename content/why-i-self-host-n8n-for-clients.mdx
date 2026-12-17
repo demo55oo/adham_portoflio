@@ -1,0 +1,32 @@
+---
+title: "Why I self-host n8n for most clients now"
+publishedAt: "2026-11-28"
+updatedAt: "2026-11-28"
+author: "Adham Mansour"
+summary: "Agents are good at deciding. Workflows are good at doing the same thing reliably. Here is why the boring half of my agent setups runs on self-hosted n8n."
+---
+
+Almost every agent I build ends up calling n8n. The agent decides "this booking is confirmed", and a workflow does the dull, reliable part: update the CRM, send the WhatsApp template, notify the team, write a row to the sheet the owner still checks every morning.
+
+## Agents decide, workflows do
+
+Letting a model improvise the same ten steps every time is slow, expensive and occasionally creative in ways you don't want. A workflow does them the same way every time, and when it breaks you can see exactly which node failed. The agent only needs one tool: "trigger this workflow with this data."
+
+## Why self-hosted
+
+Cloud n8n is fine to start with. For most of my clients, I move to self-hosted early, for a few reasons:
+
+- **Their data stays on their server.** Clients in the Gulf and Egypt often care where customer data lives. A self-hosted instance in the right region answers that question.
+- **Cost is predictable.** Agents can trigger a lot of executions. On your own server, a busy month doesn't mean a surprise bill.
+- **Custom nodes and code.** I can add the exact integrations a client needs, including internal APIs nobody else will ever build a node for.
+- **It sits next to everything else.** The same server or private network can host their MCP servers and the agent runtime, so calls stay fast and private.
+
+## What self-hosting costs you
+
+It's not free. Someone has to handle updates, backups, credentials and monitoring. If a webhook dies at 2 a.m., nobody at n8n is going to notice for you. I set up backups and alerting from day one, and I document the setup so the client isn't stuck with me forever.
+
+## The setup I usually ship
+
+A small VPS or the client's existing cloud, n8n in Docker behind a proper domain and HTTPS, a database instead of the default file storage, webhooks the agents call, and credentials scoped to what each workflow needs. Then the agents (Grok, Claude or OpenAI, depending on the job) sit on top and call it.
+
+It's not exciting. That's the point. The exciting part is the agent. The part that keeps the client's business running should be boring.

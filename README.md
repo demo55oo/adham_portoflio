@@ -13,7 +13,9 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Contact email
 
-Copy `.env.example` to `.env.local` and set:
+Without `RESEND_API_KEY`, the form opens the visitor’s mail app with the message filled in (to `adhammansour886@gmail.com`).
+
+For server-side delivery, copy `.env.example` to `.env.local` (and set the same on Vercel):
 
 - `RESEND_API_KEY`
 - `CONTACT_TO_EMAIL` (default: adhammansour886@gmail.com)

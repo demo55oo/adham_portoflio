@@ -1,0 +1,36 @@
+---
+title: "When two agents beat one: memory, skills and handoffs"
+publishedAt: "2026-12-05"
+updatedAt: "2026-12-05"
+author: "Adham Mansour"
+summary: "The single do-everything agent with forty tools is the most common thing I get hired to fix. Here is the planner and ops pattern I use instead, and when it is overkill."
+---
+
+A lot of my work starts with a message like "our agent was great in the demo and now it's confused all the time." Nine times out of ten it's one agent with a huge prompt and every tool the company owns.
+
+## The problem with one big agent
+
+Every tool you add is one more thing the model has to consider on every turn. Every rule you add to the prompt competes with every other rule. At some point the agent picks the wrong tool, forgets a step, or tries to answer the caller and update the CRM in the same breath.
+
+## What I do instead
+
+I split the work by job, not by technology.
+
+- **A planner** talks to the customer side and makes decisions. It has a small set of tools: check availability, book, hand off.
+- **An ops agent** handles everything after the decision: CRM updates, confirmations, follow-ups. Most of that runs through n8n workflows, so it's predictable.
+- **A context store** holds what we know about the customer. The planner reads it at the start ("returning client, prefers afternoons") and writes to it at the end.
+- **Skills** are loaded only when needed. The planner doesn't carry the full booking playbook until someone actually wants to book.
+
+The [agent demo on my homepage](/#demo) is this exact pattern with two Grok bots.
+
+## Why it works
+
+Each agent has a smaller prompt and fewer tools, so it makes fewer mistakes. When something goes wrong, the logs show which agent did it. And I can use different models for each role: fast and cheap for ops, stronger for the planner.
+
+## When it's overkill
+
+If the agent does one thing, like answer FAQs or qualify a lead with five questions, keep it as one agent. Splitting adds handoffs, and handoffs can fail too. My rough rule: once an agent needs more than about ten tools, or has two jobs that happen at different times, split it.
+
+## The part people skip
+
+Whatever the setup, decide what the agents are not allowed to do without a human. Refunds, cancellations, anything that sends money. Put that rule in the tools, not only in the prompt. A prompt can be talked around. A tool that refuses can't.

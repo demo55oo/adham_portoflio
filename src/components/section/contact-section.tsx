@@ -5,6 +5,8 @@ import { FormEvent, useState } from "react";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { DATA } from "@/data/resume";
 import { Button } from "@/components/ui/button";
+import { Icons } from "@/components/icons";
+import { ArrowUpRight } from "lucide-react";
 
 export default function ContactSection() {
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">(
@@ -31,6 +33,12 @@ export default function ContactSection() {
         }),
       });
       const json = await res.json();
+      if (json.mailto) {
+        window.location.href = json.mailto;
+        setStatus("ok");
+        form.reset();
+        return;
+      }
       if (!res.ok) {
         setStatus("error");
         setError(json.error || "Could not send. Try email instead.");
@@ -67,35 +75,38 @@ export default function ContactSection() {
           </h2>
           <p className="mx-auto max-w-lg text-muted-foreground text-balance">
             Building a voice agent, an MCP integration, or something that needs
-            to work in Arabic and English? Send a note. I reply when I can. No
-            sales pitches.
+            to work in Arabic and English? Send a note. I reply when I can.
           </p>
-          <p className="text-sm text-muted-foreground">
-            <Link
-              href={`mailto:${DATA.contact.email}`}
-              className="underline underline-offset-4 hover:text-foreground"
-            >
-              {DATA.contact.email}
-            </Link>
-            {" · "}
-            <Link
-              href={DATA.contact.whatsapp.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:text-foreground"
-            >
-              WhatsApp {DATA.contact.whatsapp.display}
-            </Link>
-            {" · "}
-            <Link
-              href={DATA.contact.social.Upwork.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:text-foreground"
-            >
-              Book on Upwork
-            </Link>
-          </p>
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-2">
+          <Link
+            href={DATA.contact.whatsapp.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-[#25D366]/50 bg-background px-5 text-sm font-medium text-foreground hover:bg-[#25D366]/10"
+          >
+            <Icons.whatsapp className="size-4 text-[#25D366]" />
+            WhatsApp me
+          </Link>
+          <Link
+            href={DATA.contact.calendly}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center gap-2 rounded-full border bg-background px-5 text-sm font-medium transition-colors hover:bg-muted"
+          >
+            Book a call
+            <ArrowUpRight className="size-4" />
+          </Link>
+          <Link
+            href={DATA.upwork.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center gap-2 rounded-full border bg-background px-5 text-sm font-medium transition-colors hover:bg-muted"
+          >
+            <Icons.upwork className="size-4" />
+            Hire on Upwork
+          </Link>
         </div>
 
         <form
@@ -103,32 +114,34 @@ export default function ContactSection() {
           className="w-full max-w-md space-y-3 text-left"
           aria-label="Contact form"
         >
-          <div>
-            <label htmlFor="contact-name" className="sr-only">
-              Name
-            </label>
-            <input
-              id="contact-name"
-              name="name"
-              required
-              autoComplete="name"
-              placeholder="Your name"
-              className="w-full h-11 px-3 rounded-lg border bg-background text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            />
-          </div>
-          <div>
-            <label htmlFor="contact-email" className="sr-only">
-              Email
-            </label>
-            <input
-              id="contact-email"
-              name="email"
-              type="email"
-              required
-              autoComplete="email"
-              placeholder="you@company.com"
-              className="w-full h-11 px-3 rounded-lg border bg-background text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="contact-name" className="sr-only">
+                Name
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                required
+                autoComplete="name"
+                placeholder="Your name"
+                className="w-full h-11 px-3 rounded-lg border bg-background text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </div>
+            <div>
+              <label htmlFor="contact-email" className="sr-only">
+                Email
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="you@company.com"
+                className="w-full h-11 px-3 rounded-lg border bg-background text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </div>
           </div>
           <div>
             <label htmlFor="contact-message" className="sr-only">
@@ -138,9 +151,9 @@ export default function ContactSection() {
               id="contact-message"
               name="message"
               required
-              rows={4}
+              rows={3}
               placeholder="What are you building?"
-              className="w-full px-3 py-2 rounded-lg border bg-background text-sm resize-y min-h-24 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="w-full px-3 py-2 rounded-lg border bg-background text-sm resize-y min-h-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </div>
           <Button
@@ -161,6 +174,16 @@ export default function ContactSection() {
             </p>
           )}
         </form>
+
+        <p className="text-sm text-muted-foreground">
+          Or email{" "}
+          <Link
+            href={`mailto:${DATA.contact.email}`}
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            {DATA.contact.email}
+          </Link>
+        </p>
       </div>
     </div>
   );

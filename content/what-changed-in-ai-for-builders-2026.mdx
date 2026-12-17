@@ -1,0 +1,41 @@
+---
+title: "What actually changed in AI for builders this year"
+publishedAt: "2026-12-16"
+updatedAt: "2026-12-16"
+author: "Adham Mansour"
+summary: "Models got interchangeable, agents got hands, and the job moved from writing code to designing systems. My short list from a year of shipping agents for clients."
+---
+
+Every week there is a new model and a new thread saying everything changed. Most of it doesn't change what I ship on Monday. But looking back at this year of client work, a few things really did shift. Here is my short list.
+
+## 1. The model stopped being the decision
+
+A year ago, clients asked "which model do you use?" like it was the whole product. Now I swap models per job. Grok for fast planning and anything that needs fresh context, Claude for long careful work, OpenAI where the client already has the account and the tooling. The prompt and the tools stay the same.
+
+That only works if you design for it. If your whole system is welded to one provider's quirks, you are stuck the day prices or quality move.
+
+## 2. Agents got hands
+
+The interesting part is no longer what the agent says. It's what it does: books the slot, updates the deal, sends the WhatsApp message, files the ticket. Tool calling went from a demo trick to the main thing I build.
+
+MCP is a big reason. Instead of writing a custom integration per client, I wire up servers that any agent can use. I wrote more about that in [the MCP post](/blog/mcp-is-the-new-integration-layer).
+
+## 3. Memory and skills made agents feel less dumb
+
+Agents that remember the caller prefers afternoons, or that load a "booking" skill only when they need it, behave completely differently from a giant prompt that tries to cover everything. Less confusion, fewer tokens, easier to debug.
+
+## 4. One agent became a small team
+
+For anything bigger than a single task, I now split the work. A planner decides, an ops agent handles follow-up, and they hand off to each other. It sounds like overkill until you debug a single agent with forty tools and a 6,000-word prompt.
+
+## 5. Agents moved out of the browser tab
+
+Clients want agents running all the time, not only when someone opens a chat. That means always-on setups: OpenClaw on a Mac Mini or a VPS, self-hosted n8n for the boring reliable parts, webhooks everywhere. Infra matters again.
+
+## 6. The job became architecture
+
+This is the real change for me. Writing the code is the fast part now, partly because I write a lot of it with agents in Cursor. The slow part is deciding where each agent lives, what it is allowed to touch, how it fails, and how a human steps in. That is architecture, and that is what clients actually pay for now.
+
+## What I'd tell a business owner
+
+Don't start with "which AI should we use." Start with one job that wastes hours every week, and ask what an agent would need to do it end to end: which systems, which data, which approvals. The model is the easy part.

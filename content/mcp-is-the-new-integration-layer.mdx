@@ -1,0 +1,32 @@
+---
+title: "MCP quietly became the integration layer"
+publishedAt: "2026-12-12"
+updatedAt: "2026-12-12"
+author: "Adham Mansour"
+summary: "Running PlugMCP gives me a front-row seat to how fast MCP grew. Here is why it won, what is still broken, and how I use it in client work."
+---
+
+When I started PlugMCP, the pitch was simple: find an MCP server and plug it into your AI app. Today the directory lists over 114,000 MCP servers and agent skills. That growth tells you something. Developers stopped writing one-off integrations for every assistant and started writing one server that works everywhere.
+
+## Why it won
+
+Before MCP, connecting an assistant to your CRM meant a custom plugin for ChatGPT, another for Claude, another for your own agent. Every client project started with the same plumbing.
+
+MCP made the tool the unit of work. Write the server once, and Cursor, Claude, ChatGPT and your own agents can all call it. For someone doing client work, that is the difference between rebuilding integrations and reusing them.
+
+## What is still broken
+
+It's not all solved.
+
+- **Quality is all over the place.** Plenty of servers are weekend projects with no tests and tools named `do_thing`. Agents pick tools by name and description, so bad naming means bad behavior.
+- **Auth is still painful.** Getting a user's own account connected safely, especially for non-technical clients, takes more work than the server itself.
+- **Voice needs special care.** A voice agent can't wait ten seconds for a tool or read out a JSON blob. For voice I keep results to one short sentence with hard timeouts. PlugMCP has a voice mode for exactly this.
+- **Logs matter.** When an agent does something weird, the first question is "what did it call, with what, and what came back?" If you host MCP servers for clients, log every call.
+
+## How I use it in client work
+
+My default now: business logic lives in MCP servers, agents stay thin. The same "find slots" and "book appointment" tools serve the phone agent, the WhatsApp agent and the internal dashboard assistant. When the client switches models, nothing on the tool side changes.
+
+OpenAI approving the Plug plugin for ChatGPT this month was a nice moment for me personally. It also says the big platforms see MCP as the way tools get into assistants, not a side experiment.
+
+If you're building anything agent-shaped next year, I'd learn MCP before learning the next framework.
